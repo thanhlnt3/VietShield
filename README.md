@@ -56,7 +56,7 @@ Mã thoát: `0` không tìm thấy gì, `1` có mối nguy hoặc có thông tin
 
 ## Mã nguồn và bản dựng nằm trên ổ E
 
-Kho mã đặt ở `E:\F-Eco\F-Shield`. Bản dựng nằm ở `target/` và bản phát hành ở `dist/<phiên bản>/`, cả hai trong kho mã, để ổ C không bị đầy.
+Kho mã đặt ở `E:\F-Eco\VietShield`. Bản dựng nằm ở `target/` và bản phát hành ở `dist/<phiên bản>/`, cả hai trong kho mã, để ổ C không bị đầy.
 
 ```powershell
 scripts\check-drive.ps1        # kiểm tra kho mã, target và dist đều nằm trên ổ E; báo dung lượng trống

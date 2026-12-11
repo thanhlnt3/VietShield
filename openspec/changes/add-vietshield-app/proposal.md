@@ -77,7 +77,7 @@ Người dùng F-Eco tại Việt Nam cần một app con làm hai việc mà hi
 
 ## Impact
 
-- **Mã nguồn**: dự án mới tại `E:\F-Eco\F-Shield`, gồm lõi dùng chung, ứng dụng desktop và CLI cùng dùng lõi đó (xem `design.md`).
+- **Mã nguồn**: dự án mới tại `E:\F-Eco\VietShield`, gồm lõi dùng chung, ứng dụng desktop và CLI cùng dùng lõi đó (xem `design.md`).
 - **Phụ thuộc**: engine luật YARA-X, thư viện đọc PE và file nén, thư viện mật mã đã được kiểm định (AEAD, SHA-256), `tough` (TUF) cho cập nhật, `regex` cho nhận diện mẫu. Tất cả phải qua kiểm tra license theo `dependency-licensing`.
 - **Dữ liệu**: danh sách mã băm và bộ luật YARA lấy từ nguồn mở có license cho phép phân phối lại; đóng gói và ký riêng cho VietShield.
 - **F-Eco**: sau khi có bản phát hành đầu, cần một thay đổi riêng trong kho `f-ecosystem` (`vietshield-integration`) để quét, dựng và đưa VietShield vào F-Store, giống `vpdf-integration`. Thay đổi này không sửa mã của `feco-server` hay F-Launcher.

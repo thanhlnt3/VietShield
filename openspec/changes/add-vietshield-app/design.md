@@ -171,7 +171,7 @@ Mỗi file đi qua các lớp theo thứ tự; lớp nào cho kết quả "Độ
 
 ### D14. Bố cục phát triển trên ổ E
 - **Chọn**:
-  - kho mã ở `E:\F-Eco\F-Shield`;
+  - kho mã ở `E:\F-Eco\VietShield`;
   - bản dựng ở `target/` trong kho mã, ghi rõ trong `.cargo/config.toml` (`[build] target-dir = "target"`), nên luôn nằm cùng ổ với kho mã;
   - bản phát hành ở `dist/<phiên bản>/`, do `scripts/release.ps1` tạo;
   - `scripts/check-drive.ps1` chạy trước khi dựng phát hành, dừng nếu kho mã, `CARGO_TARGET_DIR` hoặc thư mục `dist` nằm trên ổ hệ thống;

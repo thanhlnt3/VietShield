@@ -1,5 +1,5 @@
 # Thư mục bản dựng luôn nằm trong kho mã (đường dẫn tương đối tính từ thư mục cha của `.cargo`),
-# nên cùng ổ đĩa với kho mã: E:\F-Eco\F-Shield\target (specs/build-and-release, design.md D14).
+# nên cùng ổ đĩa với kho mã: E:\F-Eco\VietShield\target (specs/build-and-release, design.md D14).
 # Biến môi trường CARGO_TARGET_DIR vẫn ghi đè được giá trị này; scripts/check-drive.ps1 kiểm tra
 # điều đó trước khi dựng bản phát hành.
 [build]

@@ -7,15 +7,15 @@ Quy định nơi đặt mã nguồn, bản dựng và bản phát hành của Vi
 ## ADDED Requirements
 
 ### Requirement: Mã nguồn, bản dựng và bản phát hành nằm trên ổ E
-Trên máy phát triển, kho mã VietShield SHALL nằm ở `E:\F-Eco\F-Shield`. Thư mục bản dựng (`target/`) và thư mục bản phát hành (`dist/`) SHALL nằm trong kho mã, nên cùng ổ đĩa với nó. Cấu hình dựng trong kho mã MUST ghi rõ thư mục bản dựng, để không phụ thuộc cấu hình riêng của từng máy. Ổ đĩa được phép MUST đổi được bằng biến môi trường `VIETSHIELD_BUILD_DRIVE` (mặc định `E`), để CI và máy khác vẫn dựng được.
+Trên máy phát triển, kho mã VietShield SHALL nằm ở `E:\F-Eco\VietShield`. Thư mục bản dựng (`target/`) và thư mục bản phát hành (`dist/`) SHALL nằm trong kho mã, nên cùng ổ đĩa với nó. Cấu hình dựng trong kho mã MUST ghi rõ thư mục bản dựng, để không phụ thuộc cấu hình riêng của từng máy. Ổ đĩa được phép MUST đổi được bằng biến môi trường `VIETSHIELD_BUILD_DRIVE` (mặc định `E`), để CI và máy khác vẫn dựng được.
 
 #### Scenario: Dựng trên máy phát triển
-- **WHEN** chạy `cargo build` trong `E:\F-Eco\F-Shield`
-- **THEN** mọi file sinh ra nằm dưới `E:\F-Eco\F-Shield\target`
+- **WHEN** chạy `cargo build` trong `E:\F-Eco\VietShield`
+- **THEN** mọi file sinh ra nằm dưới `E:\F-Eco\VietShield\target`
 
 #### Scenario: Tạo bản phát hành
 - **WHEN** chạy `scripts\release.ps1`
-- **THEN** các file phát hành nằm dưới `E:\F-Eco\F-Shield\dist\<phiên bản>\`
+- **THEN** các file phát hành nằm dưới `E:\F-Eco\VietShield\dist\<phiên bản>\`
 
 ### Requirement: Từ chối dựng phát hành lên ổ hệ thống
 Kho mã SHALL có script kiểm tra vị trí (`scripts/check-drive.ps1`), chạy trước mọi lần dựng phát hành. Script MUST dừng với thông báo rõ ràng khi kho mã, thư mục bản dựng (kể cả khi bị `CARGO_TARGET_DIR` trỏ đi nơi khác) hoặc thư mục `dist` không nằm trên ổ đĩa được phép. Script MUST báo dung lượng còn trống của ổ đĩa đó và cảnh báo khi dưới 10 GB.

@@ -9,7 +9,7 @@ Nguồn yêu cầu duy nhất của dự án là OpenSpec trong `openspec/`.
 
 ## Nơi lưu mã nguồn và bản dựng
 
-- Kho mã nằm ở `E:\F-Eco\F-Shield` (ổ E, nhãn Enterprise). Bản dựng nằm ở `target/`, bản phát hành ở `dist/<phiên bản>/`, cả hai trong kho mã.
+- Kho mã nằm ở `E:\F-Eco\VietShield` (ổ E, nhãn Enterprise). Bản dựng nằm ở `target/`, bản phát hành ở `dist/<phiên bản>/`, cả hai trong kho mã.
 - Không đặt `CARGO_TARGET_DIR`, thư mục tạm của test hay đầu ra đóng gói sang ổ C. Chạy `scripts/check-drive.ps1` để kiểm tra.
 - Muốn bộ đệm tải về của cargo cũng nằm trên ổ E thì nạp `. scripts/dev-env.ps1` trước khi dựng.
 
