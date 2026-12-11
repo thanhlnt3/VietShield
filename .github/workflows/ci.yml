@@ -1,0 +1,49 @@
+# CI cho VietShield (specs/build-and-release: "CI dựng và kiểm thử mỗi thay đổi").
+# Chỉ chạy trên Windows x64, nền tảng duy nhất của bản hiện tại (specs/platform-support).
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  licenses:
+    # PR thêm crate GPL/AGPL hoặc không rõ license thì bước này thất bại.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: EmbarkStudios/cargo-deny-action@v2
+        with:
+          command: check licenses bans sources
+
+  specs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: openspec validate
+        run: |
+          npm install --global @fission-ai/openspec@1.16.1
+          openspec validate --all --strict
+
+  build-test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: cargo build --workspace --locked
+        run: cargo build --workspace --locked
+      - name: cargo test --workspace
+        run: cargo test --workspace --locked
+      - name: Phiên bản trong f-app.toml trùng với vietshield --version (specs/feco-integration)
+        shell: pwsh
+        run: |
+          $manifest = (Select-String -Path f-app.toml -Pattern '^version\s*=\s*"([^"]+)"').Matches[0].Groups[1].Value
+          $reported = (cargo run --quiet --locked -p vietshield-cli -- --version)
+          if ($reported -ne "VietShield $manifest") {
+            Write-Error "f-app.toml ghi $manifest, vietshield --version in ra '$reported'"
+            exit 1
+          }

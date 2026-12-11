@@ -1,0 +1,57 @@
+# Kiểm tra license của toàn bộ cây phụ thuộc Rust (specs/dependency-licensing).
+# Chạy: cargo deny check licenses bans sources
+# Thành phần không phải crate (phông, dữ liệu mối nguy) được ghi trong third_party/native.toml.
+
+[graph]
+# Nền tảng phát hành (specs/platform-support).
+targets = ["x86_64-pc-windows-msvc"]
+all-features = false
+
+[licenses]
+# Danh sách cho phép, đúng như specs/dependency-licensing.
+# MPL-2.0 chỉ được dùng nguyên vẹn, không sửa file (kiểm tra thủ công khi duyệt).
+allow = [
+    "MIT",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "Apache-2.0",
+    "ISC",
+    "Zlib",
+    "BSL-1.0",
+    "Unicode-3.0",
+    "OFL-1.1",
+    "CC0-1.0",
+    "MPL-2.0",
+]
+# Crate không khai báo license hoặc không nhận diện được license thì bị từ chối.
+confidence-threshold = 0.93
+unused-allowed-license = "allow"
+# Crate của chính dự án (publish = false) không cần khai báo.
+private = { ignore = true }
+
+# Ngoại lệ: mỗi crate ở đây PHẢI có mục tương ứng (lý do, người duyệt, ngày duyệt)
+# trong third_party/license-exceptions.toml.
+exceptions = []
+
+[bans]
+multiple-versions = "allow"
+wildcards = "allow"
+# Chặn các engine copyleft đã loại ở design.md (D3), phòng khi có crate bọc chúng.
+deny = [
+    { name = "clamav-rs" },
+    { name = "clamav-sys" },
+    { name = "clamav-client" },
+    { name = "clamav-async" },
+    { name = "yara" },      # libyara (BSD-3) cần thư viện C; dự án dùng yara-x thuần Rust
+    { name = "yara-sys" },
+    { name = "unrar" },     # giấy phép UnRAR không cho phép dùng tự do
+    { name = "unrar_sys" },
+]
+
+[advisories]
+version = 2
+yanked = "warn"
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"

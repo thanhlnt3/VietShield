@@ -1,0 +1,9 @@
+[package]
+name = "vietshield-quarantine"
+description = "Kho cách ly của VietShield — nhóm task 8; lượt này chỉ có chỗ giữ chỗ"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]

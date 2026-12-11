@@ -1,0 +1,9 @@
+[package]
+name = "vietshield-core"
+description = "Lõi dùng chung của VietShield: tên sản phẩm, phiên bản, thư mục dữ liệu"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]

@@ -1,0 +1,10 @@
+# Ngoại lệ license đã được duyệt (specs/dependency-licensing).
+# Mỗi mục phải có đủ: name, license, reason, approved_by, approved_on (YYYY-MM-DD).
+# Chưa có ngoại lệ nào.
+#
+# [[exception]]
+# name = "tên thành phần"
+# license = "SPDX hoặc LicenseRef-..."
+# reason = "vì sao cần và vì sao chấp nhận được"
+# approved_by = "người duyệt"
+# approved_on = "2026-12-31"

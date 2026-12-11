@@ -1,0 +1,13 @@
+# Bản dựng và bản phát hành: nằm trên ổ E cùng kho mã, không đưa vào git.
+/target
+/dist
+# Ảnh chụp tự động
+/shots
+# Công cụ tải về cục bộ
+/tools/bin/
+# Bảng nhãn do `vietshield redact --map` tạo ra chứa giá trị thật: không bao giờ commit.
+*.fsmap.json
+# Bí mật
+.env
+*.pfx
+*.p12

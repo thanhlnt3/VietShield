@@ -1,0 +1,19 @@
+[package]
+name = "vietshield-cli"
+description = "CLI vietshield: quét, che và khôi phục thông tin nhạy cảm (specs/batch-cli)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "vietshield"
+path = "src/main.rs"
+
+[dependencies]
+vietshield-core.workspace = true
+vietshield-privacy.workspace = true
+vietshield-engine.workspace = true
+vietshield-quarantine.workspace = true
+clap.workspace = true
+serde_json.workspace = true

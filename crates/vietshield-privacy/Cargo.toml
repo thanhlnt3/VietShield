@@ -1,0 +1,13 @@
+[package]
+name = "vietshield-privacy"
+description = "Lõi Lá chắn dữ liệu của VietShield: nhận diện thông tin nhạy cảm, che bằng nhãn và khôi phục. Không phụ thuộc giao diện hay hệ điều hành."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+regex.workspace = true
+unicode-normalization.workspace = true
+serde.workspace = true
+serde_json.workspace = true

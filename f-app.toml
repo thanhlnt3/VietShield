@@ -1,0 +1,36 @@
+# Manifest F-Eco của VietShield (specs/feco-integration).
+# Kiểm tra: f-dev validate --manifest f-app.toml
+# `version` phải trùng với Cargo.toml và với đầu ra của `vietshield --version` (scripts/release.ps1 kiểm tra).
+
+id = "vietshield"
+name = "VietShield"
+version = "1.0.0"
+license = "MIT OR Apache-2.0"
+summary = "Bảo vệ máy tính và che thông tin nhạy cảm trước khi gửi cho LLM"
+description = "VietShield quét file để tìm mối nguy và che mật khẩu, số thẻ, tài khoản ngân hàng, căn cước công dân, khóa API trong văn bản trước khi bạn gửi cho trợ lý AI. Mọi việc diễn ra trên máy của bạn. VietShield bổ sung cho phần mềm diệt virus của máy, không thay thế nó."
+category = "system"
+terminal = false
+features = [
+  "Che mật khẩu, số thẻ, tài khoản ngân hàng, căn cước công dân, khóa API trước khi gửi cho LLM",
+  "Khôi phục giá trị thật trong câu trả lời của LLM",
+  "Quét file và thư mục theo yêu cầu",
+  "Dòng lệnh vietshield cho script và CI",
+  "Không gửi văn bản, file hay kết quả quét ra khỏi máy",
+]
+release_notes = "Bản đầu tiên: màn hình Làm sạch, quét theo yêu cầu bằng lớp mã băm, dòng lệnh vietshield. Chưa có bảo vệ thời gian thực, cách ly và cập nhật dữ liệu mối nguy."
+
+[[platforms]]
+os = "windows"
+arch = "x64"
+entry = "vietshield-app.exe"
+
+# Bản 1.0 không dùng mạng và chỉ đọc file, thư mục người dùng tự chọn.
+# Khi thêm cập nhật dữ liệu mối nguy (tasks.md nhóm 9) thì bật `network`; khi thêm bảo vệ thời gian
+# thực (nhóm 10) thì khai `user_folders = ["downloads", "desktop"]`.
+[permissions]
+network = false
+camera = false
+microphone = false
+user_folders = []
+
+# Không có mục [scopes]: VietShield không cần đăng nhập F-Eco.

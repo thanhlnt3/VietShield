@@ -1,0 +1,30 @@
+# Thành phần KHÔNG phải crate Rust đi kèm bản phát hành (specs/dependency-licensing):
+# phông chữ, dữ liệu mối nguy, thư viện native.
+#
+# license: biểu thức SPDX ("A OR B" = chọn một; "A AND B" = phải thỏa cả hai).
+# License ngoài danh sách cho phép chỉ được chấp nhận khi có mục đã duyệt trong
+# third_party/license-exceptions.toml (đủ lý do, người duyệt, ngày duyệt).
+# Mục "shipped = false" không đi kèm sản phẩm.
+
+[[component]]
+name = "Noto Sans (Regular, Bold)"
+version = "theo file trong assets/fonts"
+license = "OFL-1.1"
+source = "https://github.com/notofonts/latin-greek-cyrillic"
+notice = "assets/fonts/OFL.txt"
+shipped = true
+note = "Phông dự phòng, biên dịch vào vietshield-app.exe. Dùng khi phông hệ thống thiếu chữ tiếng Việt."
+
+[[component]]
+name = "Mã băm của file thử EICAR"
+version = "1"
+license = "CC0-1.0"
+source = "https://www.eicar.org/download-anti-malware-testfile/"
+shipped = true
+note = "Một giá trị SHA-256 trong dữ liệu nền (crates/vietshield-engine/src/hashdb.rs). Kho mã không chứa nguyên vẹn chuỗi EICAR. Cần xác nhận lại điều khoản dùng của EICAR trước khi phát hành rộng rãi (QUESTIONS.md)."
+
+[[component]]
+name = "Phông hệ thống Windows (Segoe UI, Arial, Tahoma, Consolas)"
+license = "LicenseRef-Microsoft-Windows-Fonts"
+shipped = false
+note = "Chỉ đọc lúc chạy từ %WINDIR%\\Fonts trên máy người dùng; không sao chép, không phân phối lại."
